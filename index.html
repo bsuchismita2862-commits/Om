@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Kiss Day 💋</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family: 'Poppins', sans-serif;
+    text-align:center;
+    color:white;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow:hidden;
+}
+
+/* Pages */
+.page {
+    display:none;
+    height:100vh;
+    padding:30px;
+}
+
+.active {
+    display:block;
+}
+
+/* Buttons */
+button {
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#ff4d6d;
+    cursor:pointer;
+    margin:15px;
+}
+
+/* Game */
+#gameArea {
+    position:relative;
+    height:60vh;
+}
+
+.kiss {
+    position:absolute;
+    font-size:30px;
+    cursor:pointer;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+
+#score {
+    font-size:18px;
+}
+
+/* Final Page */
+#finalPage {
+    overflow-y:auto;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+.reason {
+    margin:15px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Audio -->
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>Happy Kiss Day My Love 💋</h1>
+    <p>You deserve all my kisses today 😘</p>
+    <button onclick="playMusic()">▶ Tap to Play My Song</button><br>
+    <button onclick="nextPage('page1','page2')">Next 💖</button>
+</div>
+
+<!-- PAGE 2 (Game) -->
+<div class="page" id="page2">
+    <h1>Catch My Kisses 💋</h1>
+    <div id="score">Kisses Collected: 0</div>
+    <div id="gameArea"></div>
+    <button id="toFinal" style="display:none;" onclick="nextPage('page2','finalPage')">
+        Open My Heart 💕
+    </button>
+</div>
+
+<!-- PAGE 3 (Reasons) -->
+<div class="page" id="finalPage">
+ <h1>100 Reasons I Love You 💕</h1>
+
+<div class="reason">1. I love your eyes 💋</div>
+<div class="reason">2. I love your smile 💋</div>
+<div class="reason">3. I love your voice 💋</div>
+<div class="reason">4. I love your laugh 💋</div>
+<div class="reason">5. I love how caring you are 💋</div>
+<div class="reason">6. I love your gentle nature 💋</div>
+<div class="reason">7. I love how you understand me 💋</div>
+<div class="reason">8. I love your honesty 💋</div>
+<div class="reason">9. I love your kindness 💋</div>
+<div class="reason">10. I love your respect for me 💋</div>
+
+<div class="reason">11. I love how you listen to me 💋</div>
+<div class="reason">12. I love your cute expressions 💋</div>
+<div class="reason">13. I love how you make me smile 💋</div>
+<div class="reason">14. I love how you support me 💋</div>
+<div class="reason">15. I love your loyalty 💋</div>
+<div class="reason">16. I love your patience 💋</div>
+<div class="reason">17. I love your late night talks 💋</div>
+<div class="reason">18. I love how you say my name 💋</div>
+<div class="reason">19. I love your protective side 💋</div>
+<div class="reason">20. I love how you care about my feelings 💋</div>
+
+<div class="reason">21. I love how you motivate me 💋</div>
+<div class="reason">22. I love your confidence 💋</div>
+<div class="reason">23. I love your simplicity 💋</div>
+<div class="reason">24. I love your positive energy 💋</div>
+<div class="reason">25. I love your hugs 💋</div>
+<div class="reason">26. I love how you miss me 💋</div>
+<div class="reason">27. I love your texts 💋</div>
+<div class="reason">28. I love how you tease me 💋</div>
+<div class="reason">29. I love your seriousness 💋</div>
+<div class="reason">30. I love your romantic side 💋</div>
+
+<div class="reason">31. I love your good morning messages 💋</div>
+<div class="reason">32. I love your good night wishes 💋</div>
+<div class="reason">33. I love your honesty in fights 💋</div>
+<div class="reason">34. I love how we solve problems together 💋</div>
+<div class="reason">35. I love your effort for us 💋</div>
+<div class="reason">36. I love your loyalty to me 💋</div>
+<div class="reason">37. I love how you protect me 💋</div>
+<div class="reason">38. I love your warm heart 💋</div>
+<div class="reason">39. I love how you respect my dreams 💋</div>
+<div class="reason">40. I love your voice notes 💋</div>
+
+<div class="reason">41. I love how you calm me down 💋</div>
+<div class="reason">42. I love your smile when you see me 💋</div>
+<div class="reason">43. I love your excitement 💋</div>
+<div class="reason">44. I love how you say “I care” 💋</div>
+<div class="reason">45. I love your silly jokes 💋</div>
+<div class="reason">46. I love how you forgive me 💋</div>
+<div class="reason">47. I love how you stay 💋</div>
+<div class="reason">48. I love your efforts 💋</div>
+<div class="reason">49. I love your presence 💋</div>
+<div class="reason">50. I love how you make me feel special 💋</div>
+
+<div class="reason">51. I love your honesty 💋</div>
+<div class="reason">52. I love your trust 💋</div>
+<div class="reason">53. I love your respect 💋</div>
+<div class="reason">54. I love how you value me 💋</div>
+<div class="reason">55. I love your time for me 💋</div>
+<div class="reason">56. I love your loyalty 💋</div>
+<div class="reason">57. I love your warm hugs 💋</div>
+<div class="reason">58. I love how you look at me 💋</div>
+<div class="reason">59. I love your cute anger 💋</div>
+<div class="reason">60. I love your patience with me 💋</div>
+
+<div class="reason">61. I love your support 💋</div>
+<div class="reason">62. I love your comfort 💋</div>
+<div class="reason">63. I love your respect for my family 💋</div>
+<div class="reason">64. I love your late night care 💋</div>
+<div class="reason">65. I love your understanding 💋</div>
+<div class="reason">66. I love your emotional side 💋</div>
+<div class="reason">67. I love how you check on me 💋</div>
+<div class="reason">68. I love your cute jealousy 💋</div>
+<div class="reason">69. I love how you include me in everything 💋</div>
+<div class="reason">70. I love your dedication 💋</div>
+
+<div class="reason">71. I love how you talk about future 💋</div>
+<div class="reason">72. I love your seriousness for us 💋</div>
+<div class="reason">73. I love how you treat me 💋</div>
+<div class="reason">74. I love your promises 💋</div>
+<div class="reason">75. I love your loyalty 💋</div>
+<div class="reason">76. I love how you hold me 💋</div>
+<div class="reason">77. I love your caring nature 💋</div>
+<div class="reason">78. I love how you miss me 💋</div>
+<div class="reason">79. I love your sweet talks 💋</div>
+<div class="reason">80. I love your dedication to us 💋</div>
+
+<div class="reason">81. I love how you value my feelings 💋</div>
+<div class="reason">82. I love how you prioritize me 💋</div>
+<div class="reason">83. I love your romantic words 💋</div>
+<div class="reason">84. I love your emotional strength 💋</div>
+<div class="reason">85. I love how you make me laugh 💋</div>
+<div class="reason">86. I love your positive mindset 💋</div>
+<div class="reason">87. I love how you accept me 💋</div>
+<div class="reason">88. I love your maturity 💋</div>
+<div class="reason">89. I love your cute side 💋</div>
+<div class="reason">90. I love your serious side 💋</div>
+
+<div class="reason">91. I love how you stand by me 💋</div>
+<div class="reason">92. I love your support in tough times 💋</div>
+<div class="reason">93. I love how you never give up on us 💋</div>
+<div class="reason">94. I love your pure heart 💋</div>
+<div class="reason">95. I love how you care deeply 💋</div>
+<div class="reason">96. I love your respect 💋</div>
+<div class="reason">97. I love your trust 💋</div>
+<div class="reason">98. I love your loyalty 💋</div>
+<div class="reason">99. I love YOU completely 💋</div>
+<div class="reason">100. Because you are my forever, Omm 💋❤️</div>
+<div class =" I fucking love u babe💖</div>
+
+<h2>Happy Kiss Day My Love 😘</h2>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+function playMusic(){
+    music.play();
+}
+
+function nextPage(current, next){
+    document.getElementById(current).classList.remove("active");
+    document.getElementById(next).classList.add("active");
+
+    if(next === "page2"){
+        startGame();
+    }
+}
+
+/* GAME LOGIC */
+let score = 0;
+let gameStarted = false;
+
+function startGame(){
+    if(gameStarted) return;
+    gameStarted = true;
+
+    const gameArea = document.getElementById("gameArea");
+    const scoreDisplay = document.getElementById("score");
+
+    function createKiss(){
+        const kiss = document.createElement("div");
+        kiss.classList.add("kiss");
+        kiss.innerHTML = "💋";
+        kiss.style.left = Math.random() * 90 + "vw";
+        kiss.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+        kiss.onclick = function(){
+            score++;
+            scoreDisplay.innerHTML = "Kisses Collected: " + score;
+            kiss.remove();
+
+            if(score >= 5){
+                document.getElementById("toFinal").style.display = "inline-block";
+            }
+        };
+
+        gameArea.appendChild(kiss);
+        setTimeout(()=>{ kiss.remove(); }, 6000);
+    }
+
+    setInterval(createKiss, 800);
+}
+</script>
+
+</body>
+</html>
